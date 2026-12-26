@@ -15,17 +15,8 @@ transition_matrix = function(s){
 transition_matrix.stratcol = function(s){
   #' @export
   #'
-  n = stratcols::no_facies(s)
-  m = matrix(0, ncol = n, nrow = n)
-  fa = stratcols::unique_facies_names(s)
-  fa_names = stratcols::facies_names(s)
-  no_bed = stratcols::no_beds(s)
-  dimnames(m) = list("to" = fa, "from" = fa)
-  for (l in seq_len(no_bed-1)){
-    i = fa_names[l]
-    j = fa_names[l+1]
-    m[j,i] = m[ j, i] + 1
-  }
+  m = stratcols::trans_count_matrix(s)
+  n = ncol(m)
   for (k in seq_len(n)){
     m[k,] = m[k,] /sum(m[k,])
   }
